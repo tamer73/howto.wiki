@@ -49,10 +49,22 @@ $(date)
 # [ System und Sicherheit ] #
 #############################
 alias lpkg='(echo "Zuletzt installierte Anwendungen:"; echo; ls -lt /var/lib/dpkg/info/ | grep \.list$) | ccze -A | less -R'
-alias sst='echo "
-Liste aller aktiven ssh Verbindungen
+aalias sst='echo "
+Liste aller aktiven SSH-Verbindungen
 ------------------------------------------
-" && sudo ss -tnp | grep "ESTAB.*sshd" | while read line; do ip=$(echo $line | awk "{print \}" | rev | cut -d: -f2- | rev); pid=$(echo $line | grep -oP "pid=\d+" | cut -d= -f2 | head -n 1); if [ -n "$pid" ]; then start_time=$(ps -p $pid -o lstart= 2>/dev/null); echo -e "\e[32mIP: \e[1;34m$ip\e[0m - \e[32mPID: \e[1;35m$pid\e[0m - \e[32mVerbunden seit: \e[1;36m$start_time\e[0m"; fi; done && echo "
+" && sudo ss -tnp | grep "ESTAB.*sshd" | while read line; do 
+    # Extrahiere die Remote-IP aus der fünften Spalte (Format: IP:Port)
+    ip=$(echo $line | awk "{print \$5}" | cut -d: -f1); 
+    # Extrahiere die PID aus dem "pid=..." Muster
+    pid=$(echo $line | grep -oP "pid=\d+" | cut -d= -f2 | head -n 1); 
+    if [ -n "$pid" ]; then 
+        # Ermittele den Startzeitpunkt des Prozesses
+        start_time=$(ps -p $pid -o lstart= 2>/dev/null); 
+        # Ermittele den Besitzer (Username) des Prozesses
+        user=$(ps -o user= -p $pid 2>/dev/null); 
+        echo -e "\e[32mIP: \e[1;34m$ip\e[0m - \e[32mPID: \e[1;35m$pid\e[0m - \e[32mUser: \e[1;33m$user\e[0m - \e[32mVerbunden seit: \e[1;36m$start_time\e[0m"; 
+    fi; 
+done && echo "
 ------------------------------------------
 $(date)
 "'
