@@ -1,4 +1,5 @@
-'''
+
+```
 ###########
 # [ Git ] #
 ###########
@@ -43,4 +44,5 @@ Laravel Error Log von $HOSTNAME
 " && sudo tail -f /var/www/html/storage/logs/laravel.log | ccze -A'
 alias err='lnav /var/www/log/dev-error.log /var/www/log/error.log'
 alias acc='lnav /var/www/log/dev-access.log /var/www/log/access.log'
-'''
+
+```
