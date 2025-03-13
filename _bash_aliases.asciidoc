@@ -57,7 +57,7 @@ $(date)
 # [ System und Sicherheit ] #
 #############################
 alias lpkg='(echo "Zuletzt installierte Anwendungen:"; echo; ls -lt /var/lib/dpkg/info/ | grep \.list$) | ccze -A | less -R'
-aalias sst='echo "
+alias sst='echo "
 Liste aller aktiven SSH-Verbindungen
 ------------------------------------------
 " && sudo ss -tnp | grep "ESTAB.*sshd" | while read line; do 
