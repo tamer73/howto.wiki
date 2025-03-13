@@ -31,6 +31,8 @@ alias a='echo "
   err     │ Öffnet Fehlerprotokolle mit lnav
   acc     │ Öffnet Access-Logs mit lnav
   lrr     │ Laravel-Fehlerprotokoll in Echtzeit
+  goa     │ GoAcces-Loganalyse in Echtzeit
+
 "'
 
 ###########
@@ -95,5 +97,5 @@ Laravel Error Log von $HOSTNAME
 " && sudo tail -f /var/www/html/storage/logs/laravel.log | ccze -A'
 alias err='lnav /var/www/log/dev-error.log /var/www/log/error.log'
 alias acc='lnav /var/www/log/dev-access.log /var/www/log/access.log'
-
+alias goa=' goaccess /var/www/log/access.log --log-format=COMBINED'
 ```
