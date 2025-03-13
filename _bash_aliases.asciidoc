@@ -39,12 +39,18 @@ alias a='echo "
 alias st='echo "
 Git Status der Zuletzt veränderten Dateien
 ------------------------------------------
-$(date)
-" && git status -s | while read mode file; do [ -e "$file" ] && echo "$mode $file $(stat -c %y "$file")"; done | sort -k3,3 -k4,4 -k5,5 | while read mode file year time tz; do echo -e "$mode \e[1;34m$file\e[0m $year $time $tz"; done && echo "
+" && \
+git status -s | while read mode file; do
+    [ -e "$file" ] && echo "$mode $file $(stat -c %y "$file" | cut -d. -f1)"
+done | sort -k3,3 -k4,4 | \
+while read mode file date time; do
+    echo -e "$mode \e[1;34m$file\e[0m $date $time"
+done && echo "
 ------------------------------------------
 Ende des Git Status
 $(date)
 "'
+
 #############################
 # [ System und Sicherheit ] #
 #############################
