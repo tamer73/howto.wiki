@@ -1,5 +1,38 @@
 
 ```
+##########################
+# Übersicht aller aliase #
+##########################
+lias a='echo "
+╭───────────────────────────────────────────────────────────╮
+│                Git-Aliase                                 │
+╰───────────────────────────────────────────────────────────╯
+  st      │ Zeigt formatierten Git-Status mit Änderungszeiten
+
+╭───────────────────────────────────────────────────────────╮
+│                System und Sicherheit                      │
+╰───────────────────────────────────────────────────────────╯
+  lpkg    │ Listet zuletzt installierte Pakete
+  sst     │ Zeigt aktive SSH-Verbindungen mit Details
+  ban     │ Fail2ban-Logs in Echtzeit
+  rustscan│ Startet Rustscan in Docker
+  mmu     │ Top 10 Prozesse nach Speicherverbrauch
+
+╭───────────────────────────────────────────────────────────╮
+│                Wartung                                    │
+╰───────────────────────────────────────────────────────────╯
+  ww      │ Wechselt zu /var/www/html
+  lrt     │ Listet Laravel-Routen
+  clc     │ Bereinigt Laravel-Cache und führt NPM-Build aus
+
+╭───────────────────────────────────────────────────────────╮
+│                Log-Aliase                                 │
+╰───────────────────────────────────────────────────────────╯
+  err     │ Öffnet Fehlerprotokolle mit lnav
+  acc     │ Öffnet Access-Logs mit lnav
+  lrr     │ Laravel-Fehlerprotokoll in Echtzeit
+"'
+
 ###########
 # [ Git ] #
 ###########
