@@ -142,7 +142,10 @@ alias gcepw='docker compose -f /home/service/docker-compose.yml -p greenbone-com
 # [ Datei- und Verzeichnis-Aliase ] #
 ###########
 alias lsx="find . -maxdepth 1 -perm -111 -type f"
-alias lfi="find /var/www/html \( -path \"/var/www/html/vendor\" -o -path \"/var/www/html/resources\" -o -path \"/var/www/html/database\" -o -path \"/var/www/html/storage\" -o -path \"/var/www/html/bootstrap\" \) -prune -o -name \"*.php\" -type f -printf \"%T@ %Tc %p\n\" | sort -n -r | head -n 10 | awk '{\$1=\"\"; sub(/^ /, \"\"); print}' | ccze -A"
+alias lfi="cho "
+Liste aller aktiven SSH-Verbindungen
+------------------------------------------
+" && find /var/www/html \( -path \"/var/www/html/vendor\" -o -path \"/var/www/html/resources\" -o -path \"/var/www/html/database\" -o -path \"/var/www/html/storage\" -o -path \"/var/www/html/bootstrap\" \) -prune -o -name \"*.php\" -type f -printf \"%T@ %Tc %p\n\" | sort -n -r | head -n 10 | awk '{\$1=\"\"; sub(/^ /, \"\"); print}' | ccze -A"
 
 ###########
 # [ LOG ] #
