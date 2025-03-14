@@ -74,7 +74,7 @@ $(date)
 # [ System und Sicherheit ] #
 #############################
 
-alias ipext='ip a s | grep -oP "(?<=inet\s)(?!127\.|172\.)(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})(?=/)"'
+alias ipex='ip a s | grep -oP "(?<=inet\s)(?!127\.|172\.)(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})(?=/)"'
 alias lpkg='(echo "Zuletzt installierte Anwendungen:"; echo; ls -lt /var/lib/dpkg/info/ | grep \.list$) | ccze -A | less -R'
 alias sst='echo "
 Liste aller aktiven SSH-Verbindungen
