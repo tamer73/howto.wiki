@@ -1,55 +1,71 @@
 
 ```
+# Definiere Farben als Variablen
+RED="\033[31m"
+GREEN="\033[32m"
+BLUE="\033[34m"
+MAGENTA="\033[35m"
+CYAN="\033[36m"
+YELLOW="\033[33m"
+BOLD="\033[1m"
+RESET="\033[0m"
+
+# Definiere Hintergrundfarben (optional)
+RED_BG="\033[41m"
+GREEN_BG="\033[42m"
+BLUE_BG="\033[44m"
+
 ##########################
 # Übersicht aller aliase #
 ##########################
-alias a='echo "
-╭───────────────────────────────────────────────────────────╮
-│                Git-Aliase                                 │
-╰───────────────────────────────────────────────────────────╯
-  st      │ Zeigt formatierten Git-Status mit Änderungszeiten
 
-╭───────────────────────────────────────────────────────────╮
-│                System und Sicherheit                      │
-╰───────────────────────────────────────────────────────────╯
-  lpkg    │ Listet zuletzt installierte Pakete
-  sst     │ Zeigt aktive SSH-Verbindungen mit Details
-  ban     │ Fail2ban-Logs in Echtzeit
-  rustscan│ Startet Rustscan in Docker
-  mmu     │ Top 10 Prozesse nach Speicherverbrauch
-  kssh    │ Beendet alle SSH-Sitzungen außer der aktuellen
-  ww      | Wechsle ins Webroot
-  ra      | Restart Apache
-  upd     | Systemupdate
-  ipex    | Externe IP 
+alias a='echo -e "
+${BLUE}╭───────────────────────────────────────────────────────────╮${RESET}
+${BLUE}│                ${GREEN}Git-Aliase${BLUE}                                 ${RESET}
+${BLUE}╰───────────────────────────────────────────────────────────╯${RESET}
+  ${YELLOW}st${RESET}      │ Zeigt formatierten Git-Status mit Änderungszeiten
 
-╭───────────────────────────────────────────────────────────╮
-│                Wartung                                    │
-╰───────────────────────────────────────────────────────────╯
-  ww      │ Wechselt zu /var/www/html
-  lrt     │ Listet Laravel-Routen
-  clc     │ Bereinigt Laravel-Cache und führt NPM-Build aus
+${BLUE}╭───────────────────────────────────────────────────────────╮${RESET}
+${BLUE}│                ${RED}System und Sicherheit${BLUE}                      ${RESET}
+${BLUE}╰───────────────────────────────────────────────────────────╯${RESET}
+  ${YELLOW}lpkg${RESET}    │ Listet zuletzt installierte Pakete
+  ${YELLOW}sst${RESET}     │ Zeigt aktive SSH-Verbindungen mit Details
+  ${YELLOW}ban${RESET}     │ Fail2ban-Logs in Echtzeit
+  ${YELLOW}rustscan${RESET}│ Startet Rustscan in Docker
+  ${YELLOW}mmu${RESET}     │ Top 10 Prozesse nach Speicherverbrauch
+  ${YELLOW}kssh${RESET}    │ Beendet alle SSH-Sitzungen außer der aktuellen
+  ${YELLOW}ww${RESET}      | Wechsle ins Webroot
+  ${YELLOW}ra${RESET}      | Restart Apache
+  ${YELLOW}upd${RESET}     | Systemupdate
+  ${YELLOW}ipex${RESET}    | Externe IP 
 
-╭───────────────────────────────────────────────────────────╮
-│                Docker                                     │
-╰───────────────────────────────────────────────────────────╯
-  gcelog  │ Zeigt Greenbone Community Edition Logs
-  dstop   │ Stoppt alle Docker-Container
-  gcestart│ Startet Greenbone Community Edition im Hintergrund
-  gcepw   │ Ändert das Passwort für den Greenbone-Admin
+${BLUE}╭───────────────────────────────────────────────────────────╮${RESET}
+${BLUE}│                ${CYAN}Wartung${BLUE}                                    ${RESET}
+${BLUE}╰───────────────────────────────────────────────────────────╯${RESET}
+  ${YELLOW}ww${RESET}      │ Wechselt zu /var/www/html
+  ${YELLOW}lrt${RESET}     │ Listet Laravel-Routen
+  ${YELLOW}clc${RESET}     │ Bereinigt Laravel-Cache und führt NPM-Build aus
 
-╭───────────────────────────────────────────────────────────╮
-│                Log-Aliase                                 │
-╰───────────────────────────────────────────────────────────╯
-  err     │ Öffnet Fehlerprotokolle mit lnav
-  acc     │ Öffnet Access-Logs mit lnav
-  lrr     │ Laravel-Fehlerprotokoll in Echtzeit
-  goa     │ GoAcces-Loganalyse in Echtzeit
+${BLUE}╭───────────────────────────────────────────────────────────╮${RESET}
+${BLUE}│                ${MAGENTA}Docker${BLUE}                                     ${RESET}
+${BLUE}╰───────────────────────────────────────────────────────────╯${RESET}
+  ${YELLOW}gcelog${RESET}  │ Zeigt Greenbone Community Edition Logs
+  ${YELLOW}dstop${RESET}   │ Stoppt alle Docker-Container
+  ${YELLOW}gcestart${RESET}│ Startet Greenbone Community Edition im Hintergrund
+  ${YELLOW}gcepw${RESET}   │ Ändert das Passwort für den Greenbone-Admin
 
-╭───────────────────────────────────────────────────────────╮
-│                Datei- und Verzeichnis-Aliase              │
-╰───────────────────────────────────────────────────────────╯
-  lsx     │ Listet ausführbare Dateien im aktuellen Verzeichnis
+${BLUE}╭───────────────────────────────────────────────────────────╮${RESET}
+${BLUE}│                ${BLUE}Log-Aliase${BLUE}                                 ${RESET}
+${BLUE}╰───────────────────────────────────────────────────────────╯${RESET}
+  ${YELLOW}err${RESET}     │ Öffnet Fehlerprotokolle mit lnav
+  ${YELLOW}acc${RESET}     │ Öffnet Access-Logs mit lnav
+  ${YELLOW}lrr${RESET}     │ Laravel-Fehlerprotokoll in Echtzeit
+  ${YELLOW}goa${RESET}     │ GoAcces-Loganalyse in Echtzeit
+
+${BLUE}╭───────────────────────────────────────────────────────────╮${RESET}
+${BLUE}│                ${CYAN}Datei- und Verzeichnis-Aliase${BLUE}              ${RESET}
+${BLUE}╰───────────────────────────────────────────────────────────╯${RESET}
+  ${YELLOW}lsx${RESET}     │ Listet ausführbare Dateien im aktuellen Verzeichnis
 "'
 
 ###########
