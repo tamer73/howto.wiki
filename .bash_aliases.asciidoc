@@ -62,6 +62,8 @@ ${BLUE}╰───────────────────────�
   ${YELLOW}acc${RESET}     │ Öffnet Access-Logs mit lnav
   ${YELLOW}lrr${RESET}     │ Laravel-Fehlerprotokoll in Echtzeit
   ${YELLOW}goa${RESET}     │ GoAcces-Loganalyse in Echtzeit
+  ${YELLOW}dlog${RESET}    │ Debug logs
+  ${YELLOW}logs${RESET}    │ Alle logs
 
 ${BLUE}╭───────────────────────────────────────────────────────────╮
 ${BLUE}│                ${CYAN}Datei- und Verzeichnis-Aliase${BLUE}              |
@@ -172,8 +174,12 @@ alias lrr='echo "----------------------------------------
 Laravel Error Log von $HOSTNAME
 ----------------------------------------
 " && sudo tail -f /var/www/html/storage/logs/laravel.log | ccze -A'
-alias err='lnav /var/www/log/dev-error.log /var/www/log/error.log'
-alias acc='lnav /var/www/log/dev-access.log /var/www/log/access.log'
+alias err='sudo lnav /var/www/log/dev-error.log /var/www/log/error.log'
+alias acc='sudo lnav /var/www/log/dev-access.log /var/www/log/access.log'
 alias goa='goaccess /var/www/log/access.log --log-format=COMBINED'
+alias dlog='sudo lnav /var/www/log/* /var/www/html/storage/logs/laravel.log'
+alias log='sudo lnav /var/www/log/* /var/log/* /var/log/apache2/*'
+
+# END .bash_aliases
 
 ```
