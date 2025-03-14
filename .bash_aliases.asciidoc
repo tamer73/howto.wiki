@@ -38,6 +38,7 @@ ${BLUE}╰───────────────────────�
   ${YELLOW}ra${RESET}      | Restart Apache
   ${YELLOW}upd${RESET}     | Systemupdate
   ${YELLOW}ipex${RESET}    | Externe IP
+  ${YELLOW}cip${RESET}     | IP Adressdaten abrufen
 
 ${BLUE}╭───────────────────────────────────────────────────────────╮
 ${BLUE}│                ${CYAN}Wartung${BLUE}                                    |
@@ -118,6 +119,23 @@ Top Ten nach Cpu Auslastung
 ------------------------------------------
 $(date)
 " && ps -eo pid,cmd,%mem --sort=-%mem | head | ccze -A'
+
+# IP Details erfahren
+function cip {
+    IP="$1"
+    echo "UFW Log Details for IP: $IP"
+    echo ""
+    sudo cat /var/log/ufw.log | grep "$IP" | awk '/DPT/ {for(i=1;i<=NF;i++) if($i ~ /DPT=/) port=$i} {print $1, $2, $3, port}' | sed 's/DPT=//' | sort -k4,4n | awk 'NR==1{first_access=$1 " " $2 " " $3; lowest_port=$4} {count++} END{printf " %-20s %s\n", "Total Entries:", count; printf " %-20s %-20s\n", "First Access:", first_access; printf " %-20s %-20s\n", "Last Access:", $1 " " $2 " " $3; printf " %-20s %-20s\n", "Lowest Port:", lowest_port; printf " %-20s %-20s\n", "Highest Port:", $4}'
+
+    echo ""
+    echo "WHOIS Information for IP: $IP"
+    echo ""
+    whois "$IP" | grep -E 'OrgName|OrgId|Address|City|StateProv|PostalCode|Country|RegDate|Updated|inetnum|netname|descr|admin-c|tech-c' | awk -F: '{gsub(/^[ \t]+|[ \t]+$/, "", $1); gsub(/^[ \t]+|[ \t]+$/, "", $2); if ($1 == "descr") {printf "    %-20s %s\n", $1, $2} else {printf "    %-20s %s\n", $1, $2}}'
+
+    echo ""
+}
+
+# Alle ssh Verbindungen ausser der aktuellen trennen
 function kssh {
   current=$(tty | sed 's#/dev/##' | tr -d '\n')
   for t in $(who | awk '{print $2}' | grep -v "^${current}$"); do
