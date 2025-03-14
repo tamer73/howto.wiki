@@ -31,7 +31,7 @@ alias a='echo "
   clc     │ Bereinigt Laravel-Cache und führt NPM-Build aus
 
 ╭───────────────────────────────────────────────────────────╮
-│                Docker                                      │
+│                Docker                                     │
 ╰───────────────────────────────────────────────────────────╯
   gcelog  │ Zeigt Greenbone Community Edition Logs
   dstop   │ Stoppt alle Docker-Container
