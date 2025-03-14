@@ -1,5 +1,6 @@
 
 ```
+ cat .bash_aliases
 # Definiere Farben als Variablen
 RED="\033[31m"
 GREEN="\033[32m"
@@ -26,7 +27,7 @@ ${BLUE}╰───────────────────────�
   ${YELLOW}st${RESET}      │ Zeigt formatierten Git-Status mit Änderungszeiten
 
 ${BLUE}╭───────────────────────────────────────────────────────────╮${RESET}
-${BLUE}│                ${RED}System und Sicherheit${BLUE}                      |            
+${BLUE}│                ${RED}System und Sicherheit${BLUE}                      |
 ${BLUE}╰───────────────────────────────────────────────────────────╯${RESET}
   ${YELLOW}lpkg${RESET}    │ Listet zuletzt installierte Pakete
   ${YELLOW}sst${RESET}     │ Zeigt aktive SSH-Verbindungen mit Details
@@ -37,7 +38,7 @@ ${BLUE}╰───────────────────────�
   ${YELLOW}ww${RESET}      | Wechsle ins Webroot
   ${YELLOW}ra${RESET}      | Restart Apache
   ${YELLOW}upd${RESET}     | Systemupdate
-  ${YELLOW}ipex${RESET}    | Externe IP 
+  ${YELLOW}ipex${RESET}    | Externe IP
 
 ${BLUE}╭───────────────────────────────────────────────────────────╮
 ${BLUE}│                ${CYAN}Wartung${BLUE}                                    |
@@ -96,18 +97,18 @@ alias lpkg='(echo "Zuletzt installierte Anwendungen:"; echo; ls -lt /var/lib/dpk
 alias sst='echo "
 Liste aller aktiven SSH-Verbindungen
 ------------------------------------------
-" && sudo ss -tnp | grep "ESTAB.*sshd" | while read line; do 
+" && sudo ss -tnp | grep "ESTAB.*sshd" | while read line; do
     # Extrahiere die Remote-IP aus der fünften Spalte (Format: IP:Port)
-    ip=$(echo $line | awk "{print \$5}" | cut -d: -f1); 
+    ip=$(echo $line | awk "{print \$5}" | cut -d: -f1);
     # Extrahiere die PID aus dem "pid=..." Muster
-    pid=$(echo $line | grep -oP "pid=\d+" | cut -d= -f2 | head -n 1); 
-    if [ -n "$pid" ]; then 
+    pid=$(echo $line | grep -oP "pid=\d+" | cut -d= -f2 | head -n 1);
+    if [ -n "$pid" ]; then
         # Ermittele den Startzeitpunkt des Prozesses
-        start_time=$(ps -p $pid -o lstart= 2>/dev/null); 
+        start_time=$(ps -p $pid -o lstart= 2>/dev/null);
         # Ermittele den Besitzer (Username) des Prozesses
-        user=$(ps -o user= -p $pid 2>/dev/null); 
-        echo -e "\e[32mIP: \e[1;34m$ip\e[0m - \e[32mPID: \e[1;35m$pid\e[0m - \e[32mUser: \e[1;33m$user\e[0m - \e[32mVerbunden seit: \e[1;36m$start_time\e[0m"; 
-    fi; 
+        user=$(ps -o user= -p $pid 2>/dev/null);
+        echo -e "\e[32mIP: \e[1;34m$ip\e[0m - \e[32mPID: \e[1;35m$pid\e[0m - \e[32mUser: \e[1;33m$user\e[0m - \e[32mVerbunden seit: \e[1;36m$start_time\e[0m";
+    fi;
 done && echo "
 ------------------------------------------
 $(date)
@@ -146,8 +147,6 @@ alias lfi="echo \"
 Zuletzt geänderte Dateien in /var/www/html
 ------------------------------------------\" && find /var/www/html \( -path \"/var/www/html/vendor\" -o -path \"/var/www/html/resources\" -o -path \"/var/www/html/database\" -o -path \"/var/www/html/storage\" -o -path \"/var/www/html/bootstrap\" \) -prune -o -name \"*.php\" -type f -printf \"%T@ %Tc %p\n\" | sort -n -r | head -n 10 | awk '{\$1=\"\"; sub(/^ /, \"\"); print}' | ccze -A"
 
-
-
 ###########
 # [ LOG ] #
 ###########
@@ -158,4 +157,5 @@ Laravel Error Log von $HOSTNAME
 alias err='lnav /var/www/log/dev-error.log /var/www/log/error.log'
 alias acc='lnav /var/www/log/dev-access.log /var/www/log/access.log'
 alias goa='goaccess /var/www/log/access.log --log-format=COMBINED'
+
 ```
