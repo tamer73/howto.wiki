@@ -1,6 +1,5 @@
 
 ```
- cat .bash_aliases
 # Definiere Farben als Variablen
 RED="\033[31m"
 GREEN="\033[32m"
@@ -26,7 +25,7 @@ ${BLUE}│                ${GREEN}Git-Aliase${BLUE}                             
 ${BLUE}╰───────────────────────────────────────────────────────────╯${RESET}
   ${YELLOW}st${RESET}      │ Zeigt formatierten Git-Status mit Änderungszeiten
 
-${BLUE}╭───────────────────────────────────────────────────────────╮${RESET}
+${BLUE}╭───────────────────────────────────────────────────────────╮
 ${BLUE}│                ${RED}System und Sicherheit${BLUE}                      |
 ${BLUE}╰───────────────────────────────────────────────────────────╯${RESET}
   ${YELLOW}lpkg${RESET}    │ Listet zuletzt installierte Pakete
@@ -67,7 +66,6 @@ ${BLUE}╭───────────────────────�
 ${BLUE}│                ${CYAN}Datei- und Verzeichnis-Aliase${BLUE}              |
 ${BLUE}╰───────────────────────────────────────────────────────────╯${RESET}
   ${YELLOW}lsx${RESET}     │ Listet ausführbare Dateien im aktuellen Verzeichnis
-  ${YELLOW}lfi${RESET}     │ Listet die zuletzt geänderten Dateien in Laravel
 "'
 
 ###########
@@ -120,7 +118,12 @@ Top Ten nach Cpu Auslastung
 ------------------------------------------
 $(date)
 " && ps -eo pid,cmd,%mem --sort=-%mem | head | ccze -A'
-alias kssh='current_tty=$(tty); for session in $(who | awk '\''{print $2}'\'' | grep -v "$(basename $current_tty)"); do sudo pkill -9 -t "$session"; done'
+function kssh {
+  current=$(tty | sed 's#/dev/##' | tr -d '\n')
+  for t in $(who | awk '{print $2}' | grep -v "^${current}$"); do
+    sudo pkill -KILL -t "$t"
+  done
+}
 
 ###########
 # [ Wartung ] #
@@ -143,9 +146,6 @@ alias gcepw='docker compose -f /home/service/docker-compose.yml -p greenbone-com
 # [ Datei- und Verzeichnis-Aliase ] #
 ###########
 alias lsx="find . -maxdepth 1 -perm -111 -type f"
-alias lfi="echo \"
-Zuletzt geänderte Dateien in /var/www/html
-------------------------------------------\" && find /var/www/html \( -path \"/var/www/html/vendor\" -o -path \"/var/www/html/resources\" -o -path \"/var/www/html/database\" -o -path \"/var/www/html/storage\" -o -path \"/var/www/html/bootstrap\" \) -prune -o -name \"*.php\" -type f -printf \"%T@ %Tc %p\n\" | sort -n -r | head -n 10 | awk '{\$1=\"\"; sub(/^ /, \"\"); print}' | ccze -A"
 
 ###########
 # [ LOG ] #
