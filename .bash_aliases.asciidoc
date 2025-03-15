@@ -122,6 +122,56 @@ Top Ten nach Cpu Auslastung
 $(date)
 " && ps -eo pid,cmd,%mem --sort=-%mem | head | ccze -A'
 
+# Function to check IP reputation from AbuseIPDB
+check_ip_abuse() {
+    # Hardcoded API key
+    local API_KEY="fc0904186ff024c4170387226802ce599a83f5520a03c4c270c5573a731606d0d9512626104971b0"  # Replace with your actual API key
+
+    if [ -z "$1" ]; then
+        echo "Usage: check_ip_abuse <IP_ADDRESS>"
+        return 1
+    fi
+
+    local IP_ADDRESS="$1"
+
+    # Make the API request
+    local response=$(curl -s -G https://api.abuseipdb.com/api/v2/check \
+        --data-urlencode "ipAddress=$IP_ADDRESS" \
+        --data-urlencode "maxAgeInDays=90" \
+        --data-urlencode "verbose=true" \
+        -H "Key: $API_KEY" \
+        -H "Accept: application/json")
+
+    # Check if jq is installed
+    if ! command -v jq &> /dev/null; then
+        echo "Error: jq is not installed. Please install it with: apt-get install jq"
+        return 1
+    fi
+
+    # Extract the relevant information
+{
+    echo "IP Reputation für $IP_ADDRESS:"
+    echo "----------------------------"
+    echo "Abuse Score: $(echo $response | jq -r '.data.abuseConfidenceScore')%"
+    echo "Total Reports: $(echo $response | jq -r '.data.totalReports')"
+    echo "Country: $(echo $response | jq -r '.data.countryName') ($(echo $response | jq -r '.data.countryCode'))"
+    echo "Usage Type: $(echo $response | jq -r '.data.usageType')"
+    echo "ISP: $(echo $response | jq -r '.data.isp')"
+    echo "Domain: $(echo $response | jq -r '.data.domain')"
+    echo "Last Reported: $(echo $response | jq -r '.data.lastReportedAt')"
+} | ccze -A
+
+    # Check if there are any reports to display
+    if [ "$(echo $response | jq -r '.data.totalReports')" -gt 0 ]; then
+        echo -e "\nRecent Ersten 3 Kommentare:"
+        echo "-----------------------------------"
+        echo "$response" | jq -r '.data.reports[0:3] | .[] | "Date: \(.reportedAt)\nCategory: \(.categories[])\nComment: \(.comment)\n---"' | ccze -A
+    fi
+}
+
+# Optional shorter alias
+alias iprep='check_ip_abuse'
+
 # IP Details erfahren
 function cip {
     IP="$1"
