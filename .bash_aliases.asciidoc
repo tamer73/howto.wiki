@@ -162,11 +162,11 @@ check_ip_abuse() {
 } | ccze -A
 
     # Check if there are any reports to display
-    if [ "$(echo $response | jq -r '.data.totalReports')" -gt 0 ]; then
-        echo -e "\nRecent Ersten 3 Kommentare:"
-        echo "-----------------------------------"
-        echo "$response" | jq -r '.data.reports[0:3] | .[] | "Date: \(.reportedAt)\nCategory: \(.categories[])\nComment: \(.comment)\n---"' | ccze -A
-    fi
+if [ "$(echo $response | jq -r '.data.totalReports')" -gt 0 ]; then
+    echo -e "\nRecent Ersten 3 Kommentare:"
+    echo "-----------------------------------"
+    echo "$response" | jq -r '.data.reports | map(select(.comment != "")) | .[0:3] | .[] | "Date: \(.reportedAt)\nCategory: \(.categories[])\nComment: \(.comment)\n---"' | ccze -A
+fi
 }
 
 # Optional shorter alias
