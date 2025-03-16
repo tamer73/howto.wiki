@@ -94,22 +94,25 @@ $(date)
 #############################
 
 alias ipex='ip a s | grep -oP "(?<=inet\s)(?!127\.|172\.)(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})(?=/)"'
-alias lpkg='(echo "Zuletzt installierte Anwendungen:"; echo; ls -lt /var/lib/dpkg/info/ | grep \.list$) | ccze -A | less -R'
+alias lpkg='(echo "Zuletzt installierte Anwendungen:"; echo; ls -lt --time-style="+%b %d" /var/lib/dpkg/info/ | grep \.list$ | awk "{print \$6, \$7, \$8}") | ccze -A | less -R'
 alias sst='echo "
 Liste aller aktiven SSH-Verbindungen
 ------------------------------------------
 " && sudo ss -tnp | grep "ESTAB.*sshd" | while read line; do
-    # Extrahiere die Remote-IP aus der fünften Spalte (Format: IP:Port)
-    ip=$(echo $line | awk "{print \$5}" | cut -d: -f1);
+    # Extrahiere die IPv4-Adresse - entweder direkt oder aus IPv6-mapped Format
+    ip=$(echo "$line" | grep -oE "(\[::ffff:)?([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})(\])?:[0-9]+" | sed -E "s/\[::ffff:([0-9.]+)\]:[0-9]+/\1/" | sed -E "s/::ffff:([0-9.]+):[0-9]+/\1/" | sed -E "s/([0-9.]+):[0-9]+/\1/" | head -n1)
+    
     # Extrahiere die PID aus dem "pid=..." Muster
-    pid=$(echo $line | grep -oP "pid=\d+" | cut -d= -f2 | head -n 1);
+    pid=$(echo "$line" | grep -oP "pid=\d+" | cut -d= -f2 | head -n 1)
+    
     if [ -n "$pid" ]; then
         # Ermittele den Startzeitpunkt des Prozesses
-        start_time=$(ps -p $pid -o lstart= 2>/dev/null);
+        start_time=$(ps -p $pid -o lstart= 2>/dev/null)
         # Ermittele den Besitzer (Username) des Prozesses
-        user=$(ps -o user= -p $pid 2>/dev/null);
-        echo -e "\e[32mIP: \e[1;34m$ip\e[0m - \e[32mPID: \e[1;35m$pid\e[0m - \e[32mUser: \e[1;33m$user\e[0m - \e[32mVerbunden seit: \e[1;36m$start_time\e[0m";
-    fi;
+        user=$(ps -o user= -p $pid 2>/dev/null)
+        echo -e "\e[32mIP: \e[1;34m$ip\e[0m - \e[32mPID: \e[1;35m$pid\e[0m - \e[32mUser: \e[1;33m$user\e[0m - \e[32mVerbunden seit: \e[1;36m$start_time\e[0m"
+        break  # Beende die Schleife nach der ersten Verbindung
+    fi
 done && echo "
 ------------------------------------------
 $(date)
@@ -215,7 +218,10 @@ alias gcepw='docker compose -f /home/service/docker-compose.yml -p greenbone-com
 ###########
 # [ Datei- und Verzeichnis-Aliase ] #
 ###########
-alias lsx="find . -maxdepth 1 -perm -111 -type f"
+function lsx() {
+    local pfad="${1:-.}"
+    find "$pfad" -maxdepth 1 -type f -perm '-111' -exec bash -c 'for f; do printf "%-30s %8s Bytes  %s\n" "$f" "$(stat -c "%s" "$f")" "$(date -r "$f" "+%D %H:%M:%S")"; done' _ {} \; | ccze -A
+}
 
 ###########
 # [ LOG ] #
