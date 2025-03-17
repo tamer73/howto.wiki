@@ -9,3 +9,5 @@ mod_evasive
 <DirectoryMatch "^/.*/(\.git|\.env)">
     Require all denied
 </DirectoryMatch>
+
+https://github.com/coreruleset/coreruleset/releases
